@@ -1,0 +1,7 @@
+{% extends "portfolio/base.html" %} {% load static %} {% block content %}
+
+<h3>{{ blog.title }}</h3>
+<p>{{ blog.description | safe }}</p>
+<p>{{ blog.date|date:'d M Y'|upper }}</p>
+
+{% endblock %}

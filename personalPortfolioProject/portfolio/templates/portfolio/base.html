@@ -1,0 +1,59 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Personal Portfolio</title>
+    <style>
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #263238;
+        padding: 0 1em;
+      }
+
+      .logo {
+        color: white;
+        font-weight: bold;
+        font-size: 1.4em;
+      }
+
+      nav {
+        display: flex;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        padding: 1em;
+      }
+      nav a:hover {
+        background-color: #455a64;
+      }
+
+      section {
+        margin-top: 20px;
+      }
+      .logo {
+        text-decoration: none;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <a href="{% url 'home' %}">BlogPersonal Portfolio</a>
+      </div>
+      <nav>
+        <a href="{% static 'portfolio/imaxes.pdf' %}">Resume</a>
+        <a href="{% url 'blog:all_blogs' %}">Blog</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <section></section>
+  </body>
+</html>

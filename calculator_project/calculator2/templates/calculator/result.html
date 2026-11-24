@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Result</title>
+  </head>
+  <body>
+    <h1>Result</h1>
+    <p>Bill: {{ bill|floatformat:2 }} €</p>
+    <p>Tip ({{ tip }} %): {{ tip_amount|floatformat:2 }} €</p>
+    <p>Total: {{ total|floatformat:2 }} €</p>
+
+    <h2>Each person pays: {{ per_person|floatformat:2 }} €</h2>
+    <p>People: {{ people }}</p>
+
+    <p><a href="{% url 'home' %}">Home</a></p>
+  </body>
+</html>

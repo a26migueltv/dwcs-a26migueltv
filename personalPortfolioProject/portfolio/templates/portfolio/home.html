@@ -1,0 +1,29 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block content %}
+ 
+
+  <section>
+  <img src="{% static 'portfolio/aguilareal.jpeg' %}" alt="Static image">
+  {% for project in projects %}
+  {% if project.url %}
+  <a href="{{ project.url }}">
+    <img src="{{ project.image.url }}" alt="{{ project.title }}">
+  </a>
+  {% else %}
+  <img src="{{ project.image.url }}" class="img-fluid mb-2">
+  {% endif %}
+  <h3>{{ project.title }}</h3>
+  <p>{{ project.description }}</p>
+  </div>
+  {% endfor %}
+
+
+
+
+
+
+
+
+
+{% endblock %}

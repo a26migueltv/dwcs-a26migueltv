@@ -1,0 +1,10 @@
+{% extends "portfolio/base.html" %} {% load static %} {% block content %}
+
+<p>We have published {{ blogs.count }} blog{{ blogs.count | pluralize }}</p>
+{% for blog in blogs %}
+<a href="{% url 'blog:detail' blog.id %}">
+  <h3>{{ blog.title }}</h3>
+</a>
+<p>{{ blog.description | striptags | truncatechars:60 }}</p>
+<p>{{ blog.date|date:'d M Y'|upper }}</p>
+{% endfor %} {% endblock %}
