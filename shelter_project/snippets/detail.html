@@ -1,0 +1,30 @@
+<!--
+  Layout for animals/templates/animals/detail.html (photo on the left, data on the right).
+  You can adapt it for news/templates/news/detail.html.
+  Replace every comment with your Django variables and tags. All this goes inside the content block.
+-->
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <img src="" class="detail-img" alt="">                              <!-- photo url and name -->
+  </div>
+  <div class="col-md-6">
+    <h1></h1>                                                           <!-- name -->
+
+    <!-- if the animal is adopted: -->
+    <span class="badge text-bg-secondary mb-3">Adopted</span>
+    <!-- else: -->
+    <span class="badge text-bg-success mb-3">Waiting for a home</span>
+    <!-- end if -->
+
+    <ul class="list-unstyled">
+      <li><strong>Species:</strong> </li>
+      <li><strong>Age:</strong> </li>
+      <li><strong>Arrival date:</strong> </li>                          <!-- format: dd/mm/yyyy -->
+    </ul>
+
+    <p></p>                                                             <!-- description -->
+
+    <a href="" class="btn btn-outline-secondary mt-3">Back</a>        <!-- url to the home page -->
+  </div>
+</div>

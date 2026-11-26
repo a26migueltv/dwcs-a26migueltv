@@ -1,0 +1,42 @@
+<!--
+  Layout for animals/templates/animals/home.html
+  Replace every comment with your Django variables and tags.
+  Remember: the extends tag goes first, then load static, and all this goes inside the content block.
+-->
+
+<!-- Banner: static image of the app (animals/static/animals/banner.jpg) -->
+<img src="" alt="Shelter banner" class="banner mb-4">
+
+<h1 class="h3 mb-3">Animals waiting for a home</h1>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+  <!-- for loop over the animals -->
+  <div class="col">
+    <div class="card h-100 shadow-sm">
+      <img src="" class="card-img-top" alt="">                       <!-- photo url and name -->
+      <div class="card-body">
+        <h5 class="card-title"></h5>                                    <!-- name -->
+        <h6 class="card-subtitle mb-2 text-body-secondary"></h6>        <!-- species · age -->
+        <p class="card-text"></p>                                       <!-- description, truncated -->
+        <a href="" class="btn btn-success">See more</a>                 <!-- url to the detail page -->
+      </div>
+    </div>
+  </div>
+  <!-- end of the for loop -->
+</div>
+
+<h2 class="h3 mt-5 mb-3">Latest news</h2>
+
+<div class="list-group">
+  <!-- for loop over the latest 3 news -->
+  <a href="" class="list-group-item list-group-item-action">            <!-- url to the news detail -->
+    <div class="d-flex justify-content-between">
+      <h3 class="h6 mb-1"></h3>                                         <!-- title -->
+      <small class="text-body-secondary"></small>                       <!-- date -->
+    </div>
+    <p class="mb-1 small text-body-secondary"></p>                      <!-- body, truncated -->
+  </a>
+  <!-- end of the for loop -->
+</div>
+
+<a href="" class="btn btn-outline-success mt-3">All news</a>          <!-- url to the news list -->
