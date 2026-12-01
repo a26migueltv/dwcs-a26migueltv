@@ -1,0 +1,56 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<img
+  src="{% static 'animals/banner.jpg' %}"
+  alt="Shelter banner"
+  class="banner mb-4"
+/>
+
+<h1 class="h3 mb-3">Animals waiting for a home</h1>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+  {% for animal in animals %}
+  <div class="col">
+    <div class="card h-100 shadow-sm">
+      <img
+        src="{{ animal.photo.url }}"
+        class="card-img-top"
+        alt="{{ animal.name }}"
+      />
+      <div class="card-body">
+        <h5 class="card-title">{{ animal.name }}</h5>
+        <h6 class="card-subtitle mb-2 text-body-secondary">
+          {{ animal.species }} · {{ animal.age }} year{{ animal.age|pluralize }}
+        </h6>
+        <p class="card-text">{{ animal.description|truncatechars:100 }}</p>
+        <a href="{% url 'detail' animal.id %}" class="btn btn-success"
+          >See more</a
+        >
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<h2 class="h3 mt-5 mb-3">Latest news</h2>
+
+<div class="list-group">
+  {% for post in latest_posts %}
+  <a
+    href="{% url 'news:detail' post.id %}"
+    class="list-group-item list-group-item-action"
+  >
+    <div class="d-flex justify-content-between">
+      <h3 class="h6 mb-1">{{ post.title }}</h3>
+      <small class="text-body-secondary">{{ post.date|date:"d/m/Y" }}</small>
+    </div>
+    <p class="mb-1 small text-body-secondary">
+      {{ post.body|truncatechars:100 }}
+    </p>
+  </a>
+  {% endfor %}
+</div>
+
+<a href="{% url 'news:all_posts' %}" class="btn btn-outline-success mt-3"
+  >All news</a
+>
+{% endblock %}

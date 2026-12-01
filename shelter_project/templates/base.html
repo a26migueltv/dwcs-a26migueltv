@@ -1,47 +1,73 @@
 {% load static %}
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Animal Shelter{% endblock %}</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
-  {% block css_files %}{% endblock %}
-</head>
-<body class="d-flex flex-column min-vh-100">
-
-  <nav class="navbar navbar-expand-lg bg-success" data-bs-theme="dark">
-    <div class="container">
-      <!-- TODO 1: link to the home page -->
-      <a class="navbar-brand d-flex align-items-center" href="#">
-        <!-- TODO 2: src of the logo (static file static/images/logo.png) -->
-        <img src="" alt="Logo" class="logo me-2">
-        Animal Shelter
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto">
-          <!-- TODO 3: link to the home page -->
-          <li class="nav-item"><a class="nav-link" href="#">Animals</a></li>
-          <!-- TODO 4: link to the news list (it is in the news app) -->
-          <li class="nav-item"><a class="nav-link" href="#">News</a></li>
-        </ul>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Animal Shelter{% endblock %}</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    {% block css_files %}{% endblock %}
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg bg-success" data-bs-theme="dark">
+      <div class="container">
+        <!-- TODO 1: link to the home page -->
+        <a
+          class="navbar-brand d-flex align-items-center"
+          href="{% url 'home' %}"
+        >
+          <!-- TODO 2: src of the logo (static file static/images/logo.png) -->
+          <img
+            src="{% static 'images/logo.png' %}"
+            alt="Logo"
+            class="logo me-2"
+          />
+          Animal Shelter
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <!-- TODO 3: link to the home page -->
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'home' %}">Animals</a>
+            </li>
+            <!-- TODO 4: link to the news list (it is in the news app) -->
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'news:all_posts' %}">News</a>
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-  <main class="container my-4 flex-grow-1">
-    {% block content %}{% endblock %}
-  </main>
+    <main class="container my-4 flex-grow-1">
+      {% block content %}{% endblock %}
+    </main>
 
-  <footer class="bg-dark text-white-50 text-center py-3 mt-auto">
-    <small>&copy; 2026 Animal Shelter &middot; Django practice</small>
-  </footer>
+    <footer class="bg-dark text-white-50 text-center py-3 mt-auto">
+      <small>&copy; 2026 Animal Shelter &middot; Django practice</small>
+    </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-</body>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
 </html>
