@@ -17,12 +17,10 @@
   <body class="d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-lg bg-success" data-bs-theme="dark">
       <div class="container">
-        <!-- TODO 1: link to the home page -->
         <a
           class="navbar-brand d-flex align-items-center"
           href="{% url 'home' %}"
         >
-          <!-- TODO 2: src of the logo (static file static/images/logo.png) -->
           <img
             src="{% static 'images/logo.png' %}"
             alt="Logo"
@@ -42,15 +40,26 @@
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
-          <ul class="navbar-nav ms-auto">
-            <!-- TODO 3: link to the home page -->
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'home' %}">Animals</a>
-            </li>
-            <!-- TODO 4: link to the news list (it is in the news app) -->
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'news:all_posts' %}">News</a>
-            </li>
+                   <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Animals</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'adopted_animals' %}">Adopted</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'news:all_posts' %}">News</a></li>
+
+            {% if user.is_authenticated %}
+              <li class="nav-item"><a class="nav-link" href="{% url 'create_animal' %}">Add animal</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'my_animals' %}">My animals</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'news:create' %}">Write news</a></li>
+              <li class="nav-item"><span class="navbar-text mx-2">Hello, {{ user.username }}</span></li>
+              <li class="nav-item">
+                <form action="{% url 'accounts:logout' %}" method="POST">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                </form>
+              </li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link" href="{% url 'accounts:signup' %}">Sign up</a></li>
+              <li class="nav-item"><a class="btn btn-light btn-sm ms-lg-2" href="{% url 'accounts:login' %}">Login</a></li>
+            {% endif %}
           </ul>
         </div>
       </div>

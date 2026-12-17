@@ -1,0 +1,32 @@
+{% extends 'base.html' %} {% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">My animals</h1>
+  <a href="{% url 'create_animal' %}" class="btn btn-success">+ Add animal</a>
+</div>
+
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead>
+      <tr><th>Photo</th><th>Name</th><th>Species</th><th>Arrival</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for animal in animals %}
+      <tr>
+        <td><img src="{{ animal.photo.url }}" class="thumb" alt="{{ animal.name }}"></td>
+        <td><a href="{% url 'detail' animal.id %}">{{ animal.name }}</a></td>
+        <td>{{ animal.species }}</td>
+        <td>{{ animal.arrival_date|date:'d/m/Y' }}</td>
+        <td>
+          {% if animal.adopted_date %}
+          <span class="badge text-bg-secondary">Adopted {{ animal.adopted_date|date:'d/m/Y' }}</span>
+          {% else %}
+          <span class="badge text-bg-success">Waiting</span>
+          {% endif %}
+        </td>
+        <td class="text-end"><a href="{% url 'edit_animal' animal.id %}" class="btn btn-sm btn-outline-primary">Edit</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

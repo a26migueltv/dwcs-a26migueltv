@@ -13,6 +13,18 @@
 
   <p>{{ post.body|linebreaksbr }}</p>
 
+
+  {% if user == post.author %}
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <a href="{% url 'news:edit' post.id %}" class="btn btn-primary">Edit</a>
+
+    <form method="POST" action="{% url 'news:delete' post.id %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+  {% endif %}
+
   <a href="{% url 'news:all_posts' %}" class="btn btn-outline-secondary mt-3"
     >Back to news</a
   >

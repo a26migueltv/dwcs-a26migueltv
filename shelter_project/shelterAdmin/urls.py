@@ -24,6 +24,13 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name="home"),
     path('animal/<int:animal_id>/', views.detail, name="detail"),
+    path('animal/create/', views.create_animal, name='create_animal'),
+    path('animal/<int:animal_id>/edit/', views.edit_animal, name='edit_animal'),
+    path('animal/<int:animal_id>/delete/', views.delete_animal, name='delete_animal'),
+    path('animal/<int:animal_id>/adopt/', views.adopt_animal, name='adopt_animal'),
+    path('my-animals/', views.my_animals, name='my_animals'),
+    path('adopted/', views.adopted_animals, name='adopted_animals'),
     path('news/', include('news.urls')),
+    path('accounts/', include('accounts.urls')),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

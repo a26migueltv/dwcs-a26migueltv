@@ -1,1 +1,16 @@
-{% extends 'todo/base.html' %} {% block content %} CURRENT TODOS PAGE {% endblock %}
+{% extends 'todo/base.html' %} {% block content %} CURRENT TODOS PAGE 
+
+
+
+    {% if todos %}
+        <h1> {{ todos.count }} Current Todo{{ todos.count|pluralize }}</h1>
+        <ul>
+        {% for todo in todos %}
+            <li><a href="{% url 'viewtodo' todo.id %}">{{ todo.title }}</a></li>
+
+        {% endfor %}
+        </ul>
+    {% else %}
+        <h1>You don't have any todos</h1>
+    {% endif %}
+    {% endblock %}

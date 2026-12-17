@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Adopted animals - Animal Shelter{% endblock %}
+
+{% block content %}
+
+<h1 class="h3 mb-3">Adopted animals</h1>
+<p class="text-body-secondary">These animals have already found a family. Thank you!</p>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+  {% for animal in animals %}
+  <div class="col">
+    <div class="card h-100 shadow-sm">
+      <img src="{{ animal.photo.url }}" class="card-img-top" alt="{{ animal.name }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ animal.name }}</h5>
+        <h6 class="card-subtitle mb-2 text-body-secondary">{{ animal.species }}</h6>
+        <span class="badge text-bg-secondary">Adopted on {{ animal.adopted_date|date:'d/m/Y' }}</span>
+      </div>
+      <div class="card-footer bg-transparent">
+        <a href="{% url 'detail' animal.id %}" class="btn btn-sm btn-outline-success">See more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No animals have been adopted yet.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

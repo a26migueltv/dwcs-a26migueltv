@@ -1,0 +1,295 @@
+[
+  {
+    "model": "book_outlet.country",
+    "pk": 1,
+    "fields": {
+      "name": "Spain",
+      "code": "ES"
+    }
+  },
+  {
+    "model": "book_outlet.country",
+    "pk": 2,
+    "fields": {
+      "name": "France",
+      "code": "FR"
+    }
+  },
+  {
+    "model": "book_outlet.country",
+    "pk": 3,
+    "fields": {
+      "name": "United Kingdom",
+      "code": "GB"
+    }
+  },
+  {
+    "model": "book_outlet.country",
+    "pk": 4,
+    "fields": {
+      "name": "United States",
+      "code": "US"
+    }
+  },
+  {
+    "model": "book_outlet.address",
+    "pk": 1,
+    "fields": {
+      "street": "Calle Mayor 10",
+      "postal_code": "28013",
+      "city": "Madrid"
+    }
+  },
+  {
+    "model": "book_outlet.address",
+    "pk": 2,
+    "fields": {
+      "street": "Rúa do Franco 5",
+      "postal_code": "15705",
+      "city": "Santiago de Compostela"
+    }
+  },
+  {
+    "model": "book_outlet.address",
+    "pk": 3,
+    "fields": {
+      "street": "Princes Street 1",
+      "postal_code": "12345",
+      "city": "Edinburgh"
+    }
+  },
+  {
+    "model": "book_outlet.author",
+    "pk": 1,
+    "fields": {
+      "first_name": "J.K.",
+      "last_name": "Rowling",
+      "address": 3
+    }
+  },
+  {
+    "model": "book_outlet.author",
+    "pk": 2,
+    "fields": {
+      "first_name": "Rosalía",
+      "last_name": "De Castro",
+      "address": 2
+    }
+  },
+  {
+    "model": "book_outlet.author",
+    "pk": 3,
+    "fields": {
+      "first_name": "Carmen",
+      "last_name": "Martín Gaite",
+      "address": 1
+    }
+  },
+  {
+    "model": "book_outlet.author",
+    "pk": 4,
+    "fields": {
+      "first_name": "Jane",
+      "last_name": "Austen",
+      "address": null
+    }
+  },
+  {
+    "model": "book_outlet.book",
+    "pk": 1,
+    "fields": {
+      "title": "Harry Potter and the Philosopher's Stone",
+      "rating": 5,
+      "is_bestselling": true,
+      "author": 1,
+      "published_countries": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cover": ""
+    }
+  },
+  {
+    "model": "book_outlet.book",
+    "pk": 2,
+    "fields": {
+      "title": "Harry Potter and the Chamber of Secrets",
+      "rating": 4,
+      "is_bestselling": true,
+      "author": 1,
+      "published_countries": [
+        3,
+        4
+      ],
+      "cover": ""
+    }
+  },
+  {
+    "model": "book_outlet.book",
+    "pk": 3,
+    "fields": {
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "rating": 5,
+      "is_bestselling": false,
+      "author": 1,
+      "published_countries": [
+        1,
+        3
+      ],
+      "cover": ""
+    }
+  },
+  {
+    "model": "book_outlet.book",
+    "pk": 4,
+    "fields": {
+      "title": "Cantares gallegos",
+      "rating": 5,
+      "is_bestselling": false,
+      "author": 2,
+      "published_countries": [
+        1
+      ],
+      "cover": ""
+    }
+  },
+  {
+    "model": "book_outlet.book",
+    "pk": 5,
+    "fields": {
+      "title": "Follas novas",
+      "rating": 4,
+      "is_bestselling": false,
+      "author": 2,
+      "published_countries": [
+        1
+      ],
+      "cover": ""
+    }
+  },
+  {
+    "model": "book_outlet.book",
+    "pk": 6,
+    "fields": {
+      "title": "The Back Room",
+      "rating": 3,
+      "is_bestselling": false,
+      "author": 3,
+      "published_countries": [
+        1,
+        2
+      ],
+      "cover": ""
+    }
+  },
+  {
+    "model": "book_outlet.book",
+    "pk": 7,
+    "fields": {
+      "title": "Pride and Prejudice",
+      "rating": 5,
+      "is_bestselling": true,
+      "author": 4,
+      "published_countries": [
+        2,
+        3,
+        4
+      ],
+      "cover": ""
+    }
+  },
+  {
+    "model": "book_outlet.book",
+    "pk": 8,
+    "fields": {
+      "title": "Emma",
+      "rating": 2,
+      "is_bestselling": false,
+      "author": 4,
+      "published_countries": [
+        3
+      ],
+      "cover": ""
+    }
+  },
+  {
+    "model": "book_outlet.book",
+    "pk": 9,
+    "fields": {
+      "title": "The Anonymous Diary",
+      "rating": 1,
+      "is_bestselling": false,
+      "author": null,
+      "published_countries": [],
+      "cover": ""
+    }
+  },
+  {
+    "model": "book_outlet.review",
+    "pk": 1,
+    "fields": {
+      "book": 1,
+      "user_name": "Ana",
+      "review_text": "A magical start!",
+      "rating": 5,
+      "created": "2026-11-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "book_outlet.review",
+    "pk": 2,
+    "fields": {
+      "book": 1,
+      "user_name": "Brais",
+      "review_text": "Great for kids and adults.",
+      "rating": 4,
+      "created": "2026-11-03T10:00:00Z"
+    }
+  },
+  {
+    "model": "book_outlet.review",
+    "pk": 3,
+    "fields": {
+      "book": 4,
+      "user_name": "Uxía",
+      "review_text": "Beautiful poems.",
+      "rating": 5,
+      "created": "2026-11-04T10:00:00Z"
+    }
+  },
+  {
+    "model": "book_outlet.review",
+    "pk": 4,
+    "fields": {
+      "book": 7,
+      "user_name": "Lucía",
+      "review_text": "A classic.",
+      "rating": 5,
+      "created": "2026-11-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "book_outlet.review",
+    "pk": 5,
+    "fields": {
+      "book": 8,
+      "user_name": "Xoán",
+      "review_text": "Too slow for me.",
+      "rating": 2,
+      "created": "2026-11-06T10:00:00Z"
+    }
+  },
+  {
+    "model": "book_outlet.review",
+    "pk": 6,
+    "fields": {
+      "book": 2,
+      "user_name": "Marta",
+      "review_text": "Good, but not the best one.",
+      "rating": 3,
+      "created": "2026-11-07T10:00:00Z"
+    }
+  }
+]

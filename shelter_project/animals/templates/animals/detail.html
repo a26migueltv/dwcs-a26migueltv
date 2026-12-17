@@ -10,7 +10,7 @@
   <div class="col-md-6">
     <h1>{{ animal.name }}</h1>
 
-    {% if animal.adopted %}
+    {% if animal.adopted_date %}
     <span class="badge text-bg-secondary mb-3">Adopted</span>
     {% else %}
     <span class="badge text-bg-success mb-3">Waiting for a home</span>
@@ -24,9 +24,28 @@
       <li>
         <strong>Arrival date:</strong> {{ animal.arrival_date|date:"d/m/Y" }}
       </li>
+      <li><strong>Volunteer:</strong> {{ animal.user.username }}</li>
     </ul>
 
     <p>{{ animal.description }}</p>
+
+    {% if user == animal.user %}
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a href="{% url 'edit_animal' animal.id %}" class="btn btn-primary">Edit</a>
+
+      {% if not animal.adopted_date %}
+      <form method="POST" action="{% url 'adopt_animal' animal.id %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success">Mark as adopted</button>
+      </form>
+      {% endif %}
+
+      <form method="POST" action="{% url 'delete_animal' animal.id %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    </div>
+    {% endif %}
 
     <a href="{% url 'home' %}" class="btn btn-outline-secondary mt-3">Back</a>
   </div>
