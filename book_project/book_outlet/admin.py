@@ -15,6 +15,7 @@ class ReviewAdmin(admin.ModelAdmin):
     list_display = ('user_name', 'book', 'rating', 'created')
     list_filter = ('rating', 'book')
     readonly_fields = ('created',)
+    
 admin.site.register(Country)
 admin.site.register(Address)
 admin.site.register(Author, AuthorAdmin)
